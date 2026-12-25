@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "repository": {
+    "owner": "Sartoriano",
+    "name": "Pong",
+    "remote": "origin",
+    "baseBranch": "main",
+    "branchPrefix": "feature"
+  },
+  "githubProject": {
+    "owner": "Sartoriano",
+    "number": 7,
+    "statusField": "Agent queue",
+    "readyStatus": "Approved",
+    "workingStatus": "In progress",
+    "blockedStatus": "Blocked"
+  },
+  "taskPolicy": {
+    "requireAcceptanceChecklist": true
+  },
+  "context": {
+    "files": [
+      "AGENTS.md"
+    ],
+    "maxFileBytes": 24000,
+    "maxDiffBytes": 120000
+  },
+  "implementerRules": [
+    "test.mjs is protected. Do not add tests to it; the reviewer judges what it does not cover."
+  ],
+  "protectedPaths": [
+    ".builder/config.json",
+    "AGENTS.md",
+    "test.mjs",
+    "pictures.mjs"
+  ],
+  "gates": [
+    {
+      "name": "whitespace",
+      "command": "git",
+      "arguments": [
+        "diff",
+        "--check"
+      ]
+    },
+    {
+      "name": "tests",
+      "command": "node",
+      "arguments": [
+        "test.mjs"
+      ]
+    }
+  ],
+  "capture": {
+    "command": "node",
+    "arguments": [
+      "pictures.mjs"
+    ],
+    "outputDirectory": "pictures"
+  }
+}

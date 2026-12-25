@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070912" />
+    <title>Neon Pong</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Neon Pong home"><i></i> NEON <b>PONG</b></a>
+        <div class="audio-actions">
+          <button id="musicButton" class="icon-button" type="button" aria-pressed="true">MUSIC ON</button>
+          <button id="soundButton" class="icon-button" type="button" aria-pressed="true">SOUND ON</button>
+        </div>
+      </header>
+
+      <section class="scoreboard" aria-label="Game statistics">
+        <div><span>SCORE</span><strong id="score">000</strong></div>
+        <div class="center"><span>BEST</span><strong id="best">000</strong></div>
+        <div class="right"><span>LIVES</span><strong id="lives">● ● ●</strong></div>
+      </section>
+
+      <section class="stage">
+        <canvas id="gameCanvas" width="900" height="560">Your browser does not support canvas.</canvas>
+
+        <div id="startOverlay" class="overlay visible">
+          <p class="eyebrow">ONE PLAYER // ENDLESS</p>
+          <h1>KEEP IT<br />ALIVE</h1>
+          <p>Return the signal. Every hit makes it faster.</p>
+          <button id="startButton" type="button">START RUN <kbd>ENTER</kbd></button>
+        </div>
+
+        <div id="pauseOverlay" class="pause">PAUSED<small>PRESS SPACE TO RESUME</small></div>
+
+        <div id="gameOverOverlay" class="overlay">
+          <p class="eyebrow">SIGNAL LOST</p>
+          <h1>RUN OVER</h1>
+          <p id="finalScore">You returned 0 signals.</p>
+          <button id="restartButton" type="button">TRY AGAIN <kbd>ENTER</kbd></button>
+        </div>
+      </section>
+
+      <footer>
+        <span><kbd>←</kbd> <kbd>→</kbd> MOVE</span>
+        <span>CURSOR KEYS</span>
+        <span><kbd>SPACE</kbd> PAUSE</span>
+      </footer>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
