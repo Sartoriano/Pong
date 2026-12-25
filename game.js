@@ -17,12 +17,15 @@
 
   const W = canvas.width;
   const H = canvas.height;
+  const levelColors = ['#43f3ff', '#ff4fd8', '#ffd23f', '#7dff6a'];
   const paddle = { x: W / 2 - 65, y: H - 48, width: 130, height: 13, vx: 0 };
   const ball = { x: W / 2, y: H * .45, r: 8, vx: 235, vy: -315, trail: [] };
   const keys = { left: false, right: false };
   const sparks = [];
   let gameState = 'ready';
   let score = 0;
+  let level = 0;
+  let levelNoticeRemaining = 0;
   let lives = 3;
   let best = Number(localStorage.getItem('neonPongBest')) || 0;
   let last = 0;
@@ -121,6 +124,8 @@
 
   function startGame() {
     score = 0;
+    level = 0;
+    levelNoticeRemaining = 0;
     lives = 3;
     paddle.x = W / 2 - paddle.width / 2;
     paddle.vx = 0;
@@ -175,6 +180,7 @@
   }
 
   function update(dt) {
+    levelNoticeRemaining = Math.max(0, levelNoticeRemaining - dt);
     const axis = Number(keys.right) - Number(keys.left);
     const targetVelocity = axis * 590;
     paddle.vx += (targetVelocity - paddle.vx) * Math.min(1, dt * 16);
@@ -205,6 +211,11 @@
       ball.vx = Math.sin(position * 1.05) * speed + paddle.vx * .12;
       ball.vy = -Math.abs(Math.cos(position * 1.05) * speed);
       score++;
+      const nextLevel = Math.floor(score / 5);
+      if (nextLevel > level) {
+        level = nextLevel;
+        levelNoticeRemaining = 1.2;
+      }
       best = Math.max(best, score);
       syncUi();
       burst(ball.x, paddle.y);
@@ -223,6 +234,7 @@
   }
 
   function draw() {
+    const levelColor = levelColors[level % levelColors.length];
     const gradient = ctx.createLinearGradient(0, 0, 0, H);
     gradient.addColorStop(0, '#0c1021');
     gradient.addColorStop(1, '#060812');
@@ -238,24 +250,33 @@
       const point = ball.trail[index];
       const strength = (ball.trail.length - index) / ball.trail.length;
       ctx.globalAlpha = strength * .16;
-      ctx.fillStyle = '#43f3ff';
+      ctx.fillStyle = levelColor;
       ctx.beginPath(); ctx.arc(point.x, point.y, ball.r * strength, 0, Math.PI * 2); ctx.fill();
     }
     ctx.globalAlpha = 1;
-    ctx.shadowColor = '#43f3ff';
+    ctx.shadowColor = levelColor;
     ctx.shadowBlur = 22;
-    ctx.fillStyle = '#f9ffff';
+    ctx.fillStyle = levelColor;
     ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2); ctx.fill();
     ctx.shadowBlur = 20;
-    ctx.fillStyle = '#43f3ff';
+    ctx.fillStyle = levelColor;
     ctx.beginPath(); ctx.roundRect(paddle.x, paddle.y, paddle.width, paddle.height, 5); ctx.fill();
     ctx.shadowBlur = 0;
     for (const particle of sparks) {
       ctx.globalAlpha = particle.life;
-      ctx.fillStyle = '#43f3ff';
+      ctx.fillStyle = levelColor;
       ctx.fillRect(particle.x - 2, particle.y - 2, 4, 4);
     }
     ctx.globalAlpha = 1;
+    if (levelNoticeRemaining > 0) {
+      ctx.globalAlpha = levelNoticeRemaining / 1.2;
+      ctx.fillStyle = levelColor;
+      ctx.font = 'bold 48px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`LEVEL ${level + 1}`, W / 2, H / 2);
+      ctx.globalAlpha = 1;
+    }
   }
 
   function frame(time) {

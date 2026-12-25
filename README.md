@@ -25,6 +25,8 @@ The **MUSIC** and **SOUND** buttons independently toggle the synthesized backgro
 
 The current score counts successful paddle returns. The best score is stored in the browser's `localStorage` when a run ends, and is shown again on later visits in the same browser storage context. A run that is closed before game over does not save its current score.
 
+Every five returns advances a level, cycles the ball, trail, paddle and sparks through four colours, and shows a fading level notice.
+
 ## Project files and requirements
 
 - `index.html` contains the game canvas, score display, overlays, and controls.
